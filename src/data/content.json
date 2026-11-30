@@ -45,7 +45,8 @@
       "title": "Rise Up Queens — the most transformational Christian-based personal development event for women of faith",
       "seconds": 124,
       "poster": "https://embed-ssl.wistia.com/deliveries/9eed755ee94727b4a2b1bf2a899d9e07.jpg?image_crop_resized=1280x720",
-      "_note": "Supplied by the client as the hero VSL. Poster is requested without Wistia's baked-in play button so the page can draw its own."
+      "_note": "Supplied by the client as the hero VSL. Poster is requested without Wistia's baked-in play button so the page can draw its own.",
+      "_placement": "Since 2026-12-01 this plays in the ABOUT hero, not the homepage; the homepage runs the RUQ promo (about.whoFor.video). Kept under home.vsl because the options pages read it here."
     },
     "renewal": {
       "_source": "Verbatim from riseupqueens.com home page.",
@@ -220,7 +221,8 @@
       ],
       "video": "/assets/video/ruq-promo.mp4",
       "poster": "/assets/video/ruq-promo-poster.jpg",
-      "videoTitle": "Rise Up Queens promo"
+      "videoTitle": "Rise Up Queens promo",
+      "_videoPlacement": "Since 2026-12-01 the promo plays in the HOMEPAGE hero (swapped with home.vsl, which moved to the about hero)."
     },
     "journey": {
       "_source": "riseupqueens.com/about/, fetched 2026-09-12. Verbatim, including the mixed straight and curly apostrophes, which are theirs.",
