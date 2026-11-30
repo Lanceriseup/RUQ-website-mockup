@@ -17,9 +17,10 @@
 // 3:1 at any single-layer opacity — it only recovers as the ground approaches
 // solid ink. Layered as above it lands at 3.21:1 against a 245-grey worst case.
 //
-// The video is the RUQ promo (about.whoFor.video). It and the What-is-RUQ
-// interview swapped places 2026-11-10: the interview is now the print in
-// "Who is it for?" below.
+// The video is the homepage's Wistia VSL (home.vsl). The RUQ promo played here
+// until 2026-12-01, when it swapped with the homepage video. (Before
+// 2026-11-10 this was the What-is-RUQ interview, now the print in "Who is it
+// for?" below.)
 //
 // The photograph is Queens-Waving-Photo-2, which is the background the live
 // about page sets on its hero section. Already local.
@@ -84,12 +85,10 @@ export const aboutHero = (site, c) => {
          announced once, statically. -->
     <p class="sr-only">${esc(h.sub)}</p>
 
-    <!-- The RUQ promo (local MP4), in the homepage VSL player's frame. Swapped
-         2026-11-10 with the What-is-RUQ interview, which now plays in "Who is
-         it for?" below. No autoplay (2026-11-10): the poster with a play
-         button, which starts it with sound. -->
-    ${vslPlayer(null, 'mt-6 sm:mt-16',
-      { src: c.about.whoFor.video, poster: c.about.whoFor.poster, title: c.about.whoFor.videoTitle })}
+    <!-- The Wistia VSL, swapped here from the homepage 2026-12-01 (the
+         homepage now runs the RUQ promo). Same play style as the homepage:
+         muted and looping on load, "Tap for sound" restarts it with sound. -->
+    ${vslPlayer(c.home.vsl.wistiaId, 'mt-6 sm:mt-16')}
 
     <!-- Divided: action first, then the two dates either side of a hairline.
          Same block as the homepage. -->

@@ -27,25 +27,48 @@
     });
   }
 
-  // A local MP4 in the same frame (the about hero's promo). No autoplay
-  // (2026-11-10): it waits on its poster, and the play button, or the
-  // picture, starts it with sound. Then the native controls own the clicks.
+  // A local MP4 in the same frame (the homepage's promo, 2026-12-01). It
+  // plays the way the Wistia mode does: a muted loop on load, and the badge,
+  // or the picture, restarts it from the top with sound. Then the native
+  // controls own the clicks. Reduced-motion and Save-Data visitors get the
+  // poster instead of the silent loop, and the badge reads "Play video".
   var native = mount.querySelector('[data-vsl-video]');
   if (native) {
     var on = false;
     var stageEl = mount.querySelector('[data-vsl-stage]');
-    var playBtn = mount.querySelector('[data-vsl-play]');
     var vig = mount.querySelector('.vsl-vig');
-    function nativePlay() {
+
+    function badgeLabel(text) {
+      document.querySelectorAll('.vsl-sound .vsl-label').forEach(function (l) { l.textContent = text; });
+    }
+
+    if (reduced || saveData) {
+      native.removeAttribute('loop');
+      badgeLabel('Play video');
+    } else {
+      native.muted = true;
+      var auto = native.play();
+      // Autoplay can still be refused (iOS Low Power Mode, for one). The
+      // poster then waits, and the badge says what a tap will do.
+      if (auto && auto.catch) auto.catch(function () { if (!on) badgeLabel('Play video'); });
+    }
+
+    function nativeSound() {
       if (on) return;
       on = true;
       if (stageEl) stageEl.classList.add('is-playing');
-      if (playBtn) playBtn.hidden = true;
-      if (vig) vig.hidden = true;
-      native.muted = false; native.controls = true;
+      if (vig) vig.hidden = true;   // clear of the native controls
+      native.muted = false;
+      native.controls = true;
+      try { native.currentTime = 0; } catch (e) {}
       var p = native.play(); if (p && p.catch) p.catch(function () {});
+      soundBadgesOn();
     }
-    mount.addEventListener('click', nativePlay);
+
+    document.querySelectorAll('.vsl-sound').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); nativeSound(); });
+    });
+    mount.addEventListener('click', nativeSound);
     return;
   }
 
